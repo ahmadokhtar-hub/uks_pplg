@@ -11,4 +11,5 @@ Route::get('/', function () {
 
 Route::resource('siswa', SiswaController::class);
 Route::resource('obat', ObatController::class);
+Route::get('/kunjungan/export-pdf', [KunjunganController::class, 'exportPdf'])->name('kunjungan.export-pdf');
 Route::resource('kunjungan', KunjunganController::class);

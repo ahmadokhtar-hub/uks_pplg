@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Kunjungan;
 use App\Models\Obat;
 use App\Models\Siswa;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class KunjunganController extends Controller
@@ -67,5 +68,19 @@ class KunjunganController extends Controller
     {
         $kunjungan->delete();
         return redirect('/kunjungan')->with('success', 'Data berhasil dihapus');
+    }
+
+    /**
+     * Export data kunjungan ke file PDF.
+     */
+    public function exportPdf()
+    {
+        $kunjungans = Kunjungan::with(['siswa', 'obat'])
+            ->orderBy('tanggal_kunjungan', 'desc')
+            ->get();
+
+        $pdf = Pdf::loadView('kunjungan.pdf', compact('kunjungans'));
+
+        return $pdf->download('laporan-kunjungan.pdf');
     }
 }

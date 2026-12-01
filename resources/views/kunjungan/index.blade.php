@@ -3,7 +3,10 @@
 @section('content')
 <div class="judul">
     <h2>Data Kunjungan</h2>
-    <a href="/kunjungan/create" class="btn biru">+ Tambah Kunjungan</a>
+    <div class="tombol">
+        <a href="{{ route('kunjungan.export-pdf') }}" class="btn hijau">Export PDF</a>
+        <a href="/kunjungan/create" class="btn biru">+ Tambah Kunjungan</a>
+    </div>
 </div>
 
 <table>
